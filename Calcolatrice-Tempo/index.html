@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0e">
+  <meta name="description" content="Calcoli quotidiani e tempi di gara: somma, sottrai, moltiplica e dividi durate in hh:mm:ss, anche con millisecondi.">
+  <title>Calcolatrice Tempo · RossoCorsa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ca101a%22%2F%3E%3Cpath%20d%3D%22M20%2025h24M20%2039h24%22%20stroke%3D%22%23fff5f3%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M8%2056h48%22%20stroke%3D%22%23ff6960%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E%0A" type="image/svg+xml">
+  <style>:root{color-scheme:dark;--bg:#100c0e;--panel:#181416;--inset:#120e10;--line:#353133;--muted:#a8a1a0;--text:#f7f0ef;--accent:#ff514a;--accent-soft:#ffb8b1;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 5%,#46191f66 0,transparent 48%),linear-gradient(120deg,#100c0e,#151113);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#433f4112 1px,transparent 1px),linear-gradient(90deg,#433f4112 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(#000,transparent 80%)}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.4}button,a,input,summary{outline-offset:5px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.svg-library{position:absolute;width:0;height:0;overflow:hidden}[hidden]{display:none!important}.page-shell{position:relative;width:min(1100px,100% - 64px);margin:auto}.page-header{display:flex;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid #3e3a3c75}.brand{display:flex;gap:13px;align-items:center;color:#cec7c6;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1.8px}.brand-mark{display:grid;place-items:center;border:1px solid #ff514a6b;background:#4a171d;color:var(--accent);font-size:28px;line-height:1;width:37px;height:37px;border-radius:10px;letter-spacing:0}.brand-divider{color:#67605f;padding:0 8px}.brand-sub{font-weight:500;color:var(--muted)}.version{font-size:12px;letter-spacing:1.5px;color:#999291}.intro{padding:37px 0 29px}.eyebrow{color:var(--accent);font-size:11px;font-weight:600;letter-spacing:2.1px;margin-bottom:9px}h1{font-size:clamp(25px,3vw,36px);font-weight:650;line-height:1.2;letter-spacing:-1.15px;margin:0 0 10px}h1 span{color:#a69f9e}.intro>p{margin:0;color:var(--muted);font-size:16px}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:25px;align-items:start}.calculator{background:linear-gradient(150deg,#201c1e 0,#171315 36%);border:1px solid #652a2e;border-top:2px solid #e5262d;box-shadow:0 24px 70px #0005,0 0 40px #ff514a05;border-radius:24px;padding:25px}.calculator-heading{display:flex;align-items:center;gap:14px}.heading-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid #ff514a61;border-radius:14px;background:#36161b;color:var(--accent)}.heading-icon svg{width:26px;height:26px}h2{margin:0;font-size:19px;font-weight:650;letter-spacing:-.3px}.calculator-heading p{margin:2px 0 0;color:var(--muted);font-size:14px}.mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 18px}.mode-switch{display:flex;gap:3px;padding:4px;background:#100c0e;border:1px solid #322e30;border-radius:10px}.mode-switch button{border:0;border-radius:7px;background:none;color:var(--muted);padding:7px 21px;font-size:14px;font-weight:600;transition:background .15s,color .15s}.mode-switch .active{background:#4a1c22;color:#ffb5ad;box-shadow:0 1px 4px #0006}.precision{font-size:13px;color:#c5bebd;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;position:relative}.precision input{position:absolute;width:34px;height:22px;opacity:0;left:0;margin:0;cursor:pointer}.toggle-track{width:30px;height:17px;background:#474345;border-radius:20px;position:relative;transition:background .15s}.toggle-track:after{content:"";position:absolute;height:11px;width:11px;border-radius:50%;background:#d3cccb;top:3px;left:3px;transition:transform .15s}.precision input:checked+.toggle-track{background:#a5232d}.precision input:checked+.toggle-track:after{transform:translateX(13px);background:#ffb3ac}.precision input:focus-visible+.toggle-track{outline:2px solid var(--accent);outline-offset:4px}.display{padding:17px 18px 13px;background:#0e0a0c;border:1px solid #852b31;border-radius:15px;box-shadow:inset 0 0 0 3px #231f21,0 0 22px #ff514a05;transition:border-color .2s,box-shadow .2s}.display:focus-within{border-color:var(--accent);box-shadow:inset 0 0 0 3px #441a20,0 0 18px #ff514a12}.display-top{display:flex;align-items:center;justify-content:space-between;color:#948d8c;font-size:10px;letter-spacing:1.2px}.display-top span{font-family:var(--mono);letter-spacing:0;font-size:12px;color:#867f7e}#expression{width:100%;padding:17px 0 12px;border:0;background:none;text-align:right;color:#fbf4f3;outline:none;font-family:var(--mono);font-size:clamp(17px,2vw,23px);line-height:1.5;caret-color:var(--accent);border-radius:0}#expression::placeholder{color:#625b5a;opacity:1}.result-row{display:flex;gap:9px;align-items:center;min-height:56px}.equals-mark{color:#635c5b;font-size:26px}#result{flex:1;min-width:0;overflow-x:auto;text-align:right;white-space:nowrap;color:var(--accent);font-family:var(--mono);font-size:clamp(23px,3.3vw,40px);letter-spacing:-1.6px;font-weight:650;line-height:1.5;scrollbar-width:thin;scrollbar-color:#5f5857 transparent}.icon-button{display:grid;place-items:center;width:31px;height:34px;padding:5px;background:none;border:0;color:#8d8685;border-radius:6px}.icon-button:hover:not(:disabled){color:var(--accent);background:#272325}.icon-button svg{width:18px;height:18px}.result-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:29px;margin-top:6px;padding-top:8px;border-top:1px solid #2c282a}#result-status{font-size:9px;letter-spacing:1.3px;color:#837c7b}#secondary{font-family:var(--mono);font-size:14px;color:#c4bdbc;overflow-wrap:anywhere;text-align:right}.feedback-line{min-height:43px;display:flex;align-items:center;padding:5px 1px}.feedback-line p{margin:0;font-size:12px;color:#aaa3a2;line-height:1.5}#error{color:#ffb5a7}.display.invalid{border-color:#ef8577}.display.invalid #result{color:#888180}.keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.key{border:1px solid #3b3739;border-radius:12px;background:#1f1b1d;color:#f3eceb;height:58px;font-size:23px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #0b070950;transition:border-color .12s,background .12s,transform .12s}.key:hover{background:#2f2b2d;border-color:#615a59}.key:active{transform:translateY(1px);background:#3d393b}.key.utility{color:#b2abaa;background:#191517;font-size:21px}.key.clear{color:#d0c9c8}.key.operator{color:#ff9a92;background:#281419;font-size:27px}.key.time-key{background:#39191f;border-color:#843138;color:#ff8178;font-size:26px}.key.calculate{grid-column:span 3;background:var(--accent);color:#201c1e;border-color:var(--accent);box-shadow:0 3px 14px #ff514a12;gap:13px}.key.calculate:hover{background:#ff4a50;border-color:#ff4a50}.calculate>span:first-child{font-size:28px}.calculate-label{font-size:16px;font-weight:650}.calculate kbd{font-size:11px;color:#4d4645;border-color:#5e575644;background:#ffffff25;margin-left:auto;margin-right:17px}.calculate>span:first-child{margin-left:auto}.calculator-footer{display:flex;gap:8px;align-items:center;color:#9a9392;font-size:11px;padding:17px 0 0}.calculator-footer svg{width:17px;height:17px}.esc-hint{margin-left:auto}kbd{font-family:var(--font);font-size:10px;border:1px solid #474345;background:#221e20;padding:2px 5px;border-radius:4px;margin-right:3px}.conversions{margin-top:20px;border-top:1px solid #363234;padding-top:14px}.conversions summary,.rules summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:13px;color:#c1bab9}.conversions summary::-webkit-details-marker,.rules summary::-webkit-details-marker{display:none}.conversions summary span,.rules summary span{color:#9b9493;font-size:18px}.conversions[open] summary span,.rules[open] summary span{transform:rotate(45deg)}.conversions dl{margin:13px 0 1px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.conversions dl>div{min-width:0;padding:10px;background:#151113;border-radius:8px}.conversions dt{font-size:12px;color:#a8a1a0}.conversions dd{margin:5px 0 0;font-family:var(--mono);color:#ffc5bd;font-size:14px;overflow-wrap:anywhere}.sidebar{display:flex;flex-direction:column;gap:22px}.guide,.history-panel{border:1px solid #353133;background:#191517c9;border-radius:20px;padding:22px}.section-heading h2{font-size:17px;letter-spacing:-.25px;line-height:1.4}.small-tag{display:block;color:#888180;letter-spacing:1.6px;font-size:9px;margin-top:9px}.format-example{background:#141012;border:1px solid #3b3739;border-radius:11px;margin:22px 0 18px;padding:16px 10px 12px}.format-example code{display:grid;grid-template-columns:1fr 8px 1fr 8px 1fr 8px 1.4fr;align-items:center;text-align:center;font-family:var(--mono);font-size:25px;color:#f0e9e8}.format-example code b{font-weight:400;color:#7d7675}.format-example .ms-value{color:var(--accent)}.format-labels{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:6px;margin-top:6px;text-align:center;color:#989190;font-size:9px}.guide-copy{font-size:14px;line-height:1.7;color:#b7b0af;margin:0}.guide-copy strong{font-family:var(--mono);color:#ddd6d5;font-weight:400;font-size:13px}.example-title{font-size:10px;letter-spacing:1.3px;color:#908988;margin:23px 0 10px}.examples{display:flex;flex-direction:column;gap:7px}.examples button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:11px 13px;background:#211d1f80;border:1px solid #353133;border-radius:9px;transition:background .15s,border-color .15s;min-width:0}.examples button:hover{background:#2f2b2d;border-color:#8c3b41}.examples span{font-size:12px;color:#aba4a3}.examples code{color:#dad3d2;font-family:var(--mono);font-size:12px;white-space:normal;overflow-wrap:anywhere;line-height:1.4}.rules{border-top:1px solid #363234;margin-top:18px;padding-top:14px}.rules summary{font-size:12px}.rules ul{padding-left:17px;margin:14px 0 0;color:#b1aaa9;font-size:13px;line-height:1.65}.rules li+li{margin-top:10px}.rules code{font-size:12px;color:#d9d2d1}.history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.history-heading h2{display:flex;align-items:center;gap:9px;font-size:16px}.history-heading svg{color:#a09998;width:18px;height:18px}.text-button{background:none;border:0;padding:2px;color:#b4adac;font-size:12px}.text-button:hover:not(:disabled){color:var(--accent)}.empty-history{margin:27px 0 24px;text-align:center;color:#928b8a;font-size:13px;line-height:1.6}.empty-history strong{display:block;color:#bab3b2;font-size:14px;font-weight:500;margin-bottom:6px}#history-list{max-height:274px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4d4645 transparent}.history-item{display:block;background:none;border:0;border-bottom:1px solid #343032;padding:15px 0;width:100%;text-align:left;border-radius:4px}.history-item:hover{background:#461b2066;padding-left:7px;padding-right:7px}.history-item .history-expression{display:block;color:#b1aaa9;font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}.history-item .history-result{display:block;color:#ff6b63;font-family:var(--mono);font-size:18px;font-weight:500;margin-top:5px;overflow-wrap:anywhere}.history-note{margin:13px 0 0;font-size:10px;color:#8c8584}.page-footer{display:flex;justify-content:space-between;gap:15px;padding:27px 0 25px;color:#817a79;font-size:10px;letter-spacing:.7px}.page-footer>span:last-child{font-size:12px;letter-spacing:0}.footer-dot{color:#686160;margin:0 8px}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:12px 20px;background:#37191f;border:1px solid #9e3a42;border-radius:12px;color:#fff0ec;box-shadow:0 10px 35px #0006;font-size:14px;z-index:5;text-align:center;max-width:calc(100% - 30px)}
+@media(min-width:1300px){.page-shell{max-width:1100px}.intro{padding-top:42px;padding-bottom:32px}.key{height:62px}}
+@media(max-width:900px){.page-shell{width:calc(100% - 40px)}.workspace{gap:18px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.calculator{padding:20px}.guide,.history-panel{padding:18px}.mode-switch button{padding:7px 15px}.precision{font-size:11px;gap:6px}.format-example code{font-size:21px}.format-labels{font-size:8px}#result{font-size:29px;letter-spacing:-1.4px}.key{height:55px}.display{padding:15px 13px 12px}}
+@media(max-width:740px){.page-shell{width:min(520px,100% - 28px)}.page-header{padding:20px 0}.version{display:none}.brand{font-size:10px;letter-spacing:1.2px}.brand-mark{width:32px;height:32px;font-size:24px}.intro{padding:27px 0 24px}h1{font-size:28px;letter-spacing:-.8px}.intro>p{font-size:14px}.eyebrow{font-size:10px}.workspace{grid-template-columns:1fr}.calculator{padding:20px;border-radius:21px}.calculator-heading h2{font-size:18px}.mode-row{margin-top:20px}.mode-switch button{padding:8px 20px}.precision{font-size:12px}.key{height:57px}.display{padding:15px 13px 12px}#result{font-size:clamp(25px,7.5vw,37px)}#expression{font-size:20px}.guide,.history-panel{padding:22px}.format-example code{font-size:28px}.format-labels{font-size:11px}.section-heading h2{font-size:18px}.small-tag,.history-note{font-size:11px}.examples span{font-size:13px}.examples code{font-size:14px}.rules summary{font-size:14px}.rules ul{font-size:14px}.rules code{font-size:13px}.page-footer{flex-direction:column;text-align:center;gap:5px;padding:24px 0}.sidebar{gap:18px}.guide-copy{font-size:15px}.text-button{font-size:13px}.history-item .history-expression{font-size:13px}}
+@media(max-width:370px){.page-shell{width:calc(100% - 20px)}.calculator{padding:15px}.mode-switch button{padding:7px 13px}.precision{font-size:11px}.keypad{gap:7px}.key{height:53px}.calculator-footer{font-size:10px}.esc-hint{display:none}.feedback-line p{font-size:11px}.display{padding-left:10px;padding-right:10px}.equals-mark{font-size:20px}.result-row{gap:5px}.icon-button{width:26px}#result{font-size:25px}.guide,.history-panel{padding:18px}.intro h1{font-size:25px}}
+/* Readable labels and examples at every viewport. */
+.precision{font-size:14px}.display-top{font-size:12px}.display-top span{font-size:13px}#result-status{font-size:11px}.feedback-line p{font-size:13px}.guide-copy,.guide-copy strong{font-size:14px}.example-title{font-size:12px}.examples span,.examples code{font-size:14px}.format-labels{font-size:12px}.format-example{padding-left:6px;padding-right:6px}.conversions summary,.rules summary{font-size:14px}.conversions dt,.rules ul,.rules code{font-size:14px}.history-note,.small-tag{font-size:12px}.text-button{font-size:14px}.history-item .history-expression{font-size:14px}.calculator-footer{font-size:12px}.format-labels span:last-child{font-size:10px}
+@media(min-width:741px) and (max-width:1000px){.mode-switch button{padding-left:12px;padding-right:12px}.precision{font-size:12px}.format-labels{font-size:10px}.format-labels span:last-child{font-size:8px}.examples code{font-size:13px}}
+@media(max-width:370px){.mode-row{flex-wrap:wrap;row-gap:12px}.precision{font-size:13px;margin-left:auto}.mode-switch button{padding-left:12px;padding-right:12px}.feedback-line p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* RossoCorsa: carbon surfaces, race-red controls and expandable guide. */
+.brand-mark{background:linear-gradient(145deg,#ec2029,#b90e17);border-color:#f34850;color:#fff5f3;border-radius:8px;box-shadow:0 3px 16px #d30d1822}
+.brand{font-style:italic}.brand-sub{font-style:normal}.calculator{border-color:#643036;border-top-color:#ec2832;box-shadow:0 24px 70px #0005,0 0 44px #e0202808}
+.calculator-heading h2{font-style:italic;font-weight:700}.heading-icon{border-radius:10px}.key.calculate{background:linear-gradient(105deg,#c90f1b,#e3222c);border-color:#ed3b44;color:#fff5f3;box-shadow:0 3px 18px #df172326}.key.calculate:hover{background:linear-gradient(105deg,#df1c28,#f12d38);border-color:#ff6d74}.calculate kbd{color:#fff1ef;background:#ffffff1a;border-color:#ffffff33}
+.key.operator{color:#ff9d95}.display:focus-within{border-color:#ec343c;box-shadow:inset 0 0 0 3px #441a20,0 0 18px #e2222912}
+.guide{padding:0;overflow:hidden}.guide-heading{margin:0}.guide-heading button{width:100%;padding:21px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;border:0;background:linear-gradient(110deg,#291519,#181417);color:#f4e9e6;font-size:16px;font-weight:650}.guide-heading button:hover{background:linear-gradient(110deg,#3b1a20,#241619)}.guide-heading button:focus-visible{outline-offset:-5px}.guide-heading svg{width:25px;height:25px;padding:2px;color:#ff655d;transition:transform .2s}.guide-heading button[aria-expanded="true"] svg{transform:rotate(180deg)}
+#guide-content{padding:0 22px 22px;border-top:1px solid #48272c}.guide-intro{font-size:14px;color:#c2b6b3;margin:19px 0 0}.small-tag{margin-top:6px}.format-example{margin-top:18px}
+@media(max-width:900px) and (min-width:741px){.guide-heading button{padding:18px;font-size:14px;gap:8px}#guide-content{padding:0 18px 18px}}
+@media(max-width:370px){.guide-heading button{padding:18px;font-size:15px}#guide-content{padding:0 18px 18px}}
+@media(prefers-reduced-motion:reduce){.guide-heading svg{transition:none}}
+</style>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3M18 6l2-2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="backspace" viewBox="0 0 24 24"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-7-7 7-7zM12 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v6l4 2"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 15h10"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <div class="page-shell">
+    <header class="page-header">
+      <a class="brand" href="./" aria-label="Calcolatrice Tempo, pagina iniziale"><span class="brand-mark">=</span><span>ROSSOCORSA <span class="brand-divider">/</span> <span class="brand-sub">STRUMENTI</span></span></a>
+      <span class="version">CALCOLATRICE v1.1</span>
+    </header>
+    <main>
+      <div class="intro"><div class="eyebrow">OGNI SECONDO CONTA</div><h1>Numeri. Tempi. <span>Tutto torna.</span></h1><p>Dai calcoli di tutti i giorni ai millesimi di un giro.</p></div>
+      <div class="workspace">
+        <section class="calculator" aria-labelledby="calculator-title">
+          <div class="calculator-heading"><div class="heading-icon"><svg><use href="#clock"/></svg></div><div><h2 id="calculator-title">Calcolatrice tempo</h2><p>Aritmetica e conti di gara</p></div></div>
+          <div class="mode-row"><div class="mode-switch" role="group" aria-label="Modalità di calcolo"><button id="mode-time" class="active" aria-pressed="true" type="button">Tempi</button><button id="mode-number" aria-pressed="false" type="button">Standard</button></div><label class="precision"><input id="milliseconds" type="checkbox" checked><span class="toggle-track"></span>Millisecondi</label></div>
+          <div class="display" id="display">
+            <div class="display-top"><label for="expression">IL TUO CALCOLO</label><span id="format-label">hh:mm:ss.ms</span></div>
+            <input id="expression" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="500" placeholder="01:30:00 + 00:45:30" aria-describedby="input-hint error" aria-label="Espressione da calcolare">
+            <div class="result-row"><span class="equals-mark">=</span><output id="result" for="expression">00:00:00.000</output><button id="copy-result" class="icon-button" type="button" title="Copia risultato" aria-label="Copia risultato" disabled><svg><use href="#copy"/></svg></button></div>
+            <div class="result-meta"><span id="result-status">PRONTO</span><span id="secondary">0 s</span></div>
+          </div>
+          <div class="feedback-line"><p id="input-hint">Due punti per il tempo · punto o virgola per i decimali</p><p id="error" role="status" hidden></p></div>
+          <div class="keypad" aria-label="Tastiera calcolatrice">
+            <button data-action="clear" class="key utility clear" title="Azzera (Esc)">C</button><button data-insert="(" class="key utility" aria-label="Apri parentesi">(</button><button data-insert=")" class="key utility" aria-label="Chiudi parentesi">)</button><button data-action="backspace" class="key utility" aria-label="Cancella ultimo carattere"><svg><use href="#backspace"/></svg></button>
+            <button data-insert="7" class="key">7</button><button data-insert="8" class="key">8</button><button data-insert="9" class="key">9</button><button data-insert=" ÷ " class="key operator" aria-label="Diviso">÷</button>
+            <button data-insert="4" class="key">4</button><button data-insert="5" class="key">5</button><button data-insert="6" class="key">6</button><button data-insert=" × " class="key operator" aria-label="Per">×</button>
+            <button data-insert="1" class="key">1</button><button data-insert="2" class="key">2</button><button data-insert="3" class="key">3</button><button data-insert=" − " class="key operator" aria-label="Meno">−</button>
+            <button data-insert="0" class="key">0</button><button data-insert="," class="key" aria-label="Virgola decimale">,</button><button data-insert=":" class="key time-key" aria-label="Due punti, separatore tempo" title="Separatore ore, minuti e secondi">:</button><button data-insert=" + " class="key operator" aria-label="Più">+</button>
+            <button data-insert="%" class="key utility" aria-label="Percentuale">%</button><button data-action="calculate" class="key calculate" aria-label="Calcola risultato"> <span>=</span><span class="calculate-label">Calcola</span><kbd>Invio</kbd></button>
+          </div>
+          <div class="calculator-footer"><svg><use href="#keyboard"/></svg><span>Puoi usare anche la tastiera</span><span class="esc-hint"><kbd>Esc</kbd> azzera</span></div>
+          <details class="conversions" id="conversions"><summary>Lo stesso tempo in altre unità <span>+</span></summary><dl><div><dt>Secondi</dt><dd id="in-seconds">0</dd></div><div><dt>Minuti</dt><dd id="in-minutes">0</dd></div><div><dt>Ore</dt><dd id="in-hours">0</dd></div></dl></details>
+        </section>
+        <aside class="sidebar">
+          <section class="guide" aria-labelledby="guide-title">
+            <h2 id="guide-title" class="guide-heading"><button id="toggle-guide" type="button" aria-expanded="true" aria-controls="guide-content" aria-label="Riduci la guida alla calcolatrice"><span>Guida alla calcolatrice</span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h2>
+            <div id="guide-content">
+            <div class="section-heading"><p class="guide-intro">Il tempo, come lo scrivi tu.</p><span class="small-tag">GUIDA RAPIDA</span></div>
+            <div class="format-example"><code><span>01</span><b>:</b><span>30</span><b>:</b><span>15</span><b>.</b><span class="ms-value">250</span></code><div class="format-labels"><span>ore</span><span>minuti</span><span>secondi</span><span>millisecondi</span></div></div>
+            <p class="guide-copy">Scrivi <strong>hh:mm:ss</strong> per le durate o <strong>mm:ss.ms</strong> per i tempi sul giro.</p>
+            <div class="example-title">PROVA UN CALCOLO</div><div class="examples">
+              <button data-example="1:23.456 + 1:25.100" data-mode="time"><span>Somma di due giri</span><code>1:23.456 + 1:25.100</code></button>
+              <button data-example="01:30:00 − 00:45:30" data-mode="time"><span>Differenza tra durate</span><code>01:30:00 − 00:45:30</code></button>
+              <button data-example="(1:23.456 + 1:25.100) ÷ 2" data-mode="time"><span>Tempo medio sul giro</span><code>(1:23.456 + 1:25.100) ÷ 2</code></button>
+              <button data-example="(120 + 80) × 1,22" data-mode="number"><span>Un normale calcolo</span><code>(120 + 80) × 1,22</code></button>
+            </div>
+            <details class="rules"><summary>Come funzionano i calcoli <span>+</span></summary><ul><li>In modalità Tempi, un numero senza <b>:</b> è espresso in secondi. Nei prodotti e nelle divisioni è un fattore: <code>01:00:00 × 2</code> dà 2 ore.</li><li>Due campi significano sempre minuti e secondi: <code>01:30</code> è 1 minuto e 30 secondi.</li><li>Puoi superare le 24 ore e ottenere durate negative. Non è un calcolo di orari o date.</li><li>Dividere due durate restituisce il loro rapporto: <code>02:00:00 ÷ 01:00:00 = 2</code>.</li><li><code>200 × 10% = 20</code>. Per aggiungere il 10%: <code>200 + 10% = 220</code>.</li><li>I risultati in tempo sono arrotondati al millisecondo, oppure al secondo se disattivi “Millisecondi”.</li></ul></details>
+            </div>
+          </section>
+          <section class="history-panel" aria-labelledby="history-title"><div class="history-heading"><h2 id="history-title"><svg><use href="#history"/></svg>Ultimi calcoli</h2><button id="clear-history" class="text-button" type="button" disabled>Svuota</button></div><div id="history-list"></div><p class="history-note" id="history-note">Lo storico resta in questo browser.</p></section>
+        </aside>
+      </div>
+    </main>
+    <footer class="page-footer"><span>ROSSOCORSA <span class="footer-dot">·</span> CALCOLATRICE TEMPO</span><span>Fatta per i tuoi conti. Al millesimo.</span></footer>
+  </div>
+  <div id="toast" role="status" class="toast" hidden></div>
+<script>(function (root) {
+  'use strict';
+  class CalcError extends Error {}
+  const abs = n => n < 0n ? -n : n;
+  function gcd(a, b) { a = abs(a); b = abs(b); while (b) [a, b] = [b, a % b]; return a || 1n; }
+  function fraction(n, d = 1n, kind = 'number', percent = false) {
+    if (!d) throw new CalcError('Non puoi dividere per zero.');
+    if (d < 0n) { n = -n; d = -d; }
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g, kind, percent };
+  }
+  function decimal(text) {
+    const parts = text.replace(',', '.').split('.');
+    const decimals = parts[1] || '';
+    return fraction(BigInt((parts[0] || '0') + decimals), 10n ** BigInt(decimals.length));
+  }
+  function add(a, b, sign = 1n) {
+    return fraction(a.n * b.d + sign * b.n * a.d, a.d * b.d,
+      a.kind === 'time' || b.kind === 'time' ? 'time' : a.kind === 'ratio' || b.kind === 'ratio' ? 'ratio' : 'number');
+  }
+  function multiply(a, b) {
+    if (a.kind === 'time' && b.kind === 'time') throw new CalcError('Moltiplica un tempo per un numero, ad esempio 00:01:30 × 5.');
+    return fraction(a.n * b.n, a.d * b.d, a.kind === 'time' || b.kind === 'time' ? 'time' : a.kind === 'ratio' || b.kind === 'ratio' ? 'ratio' : 'number');
+  }
+  function divide(a, b) {
+    if (!b.n) throw new CalcError('Non puoi dividere per zero.');
+    if (a.kind !== 'time' && b.kind === 'time') throw new CalcError('Per confrontare due tempi, scrivili entrambi con i due punti.');
+    return fraction(a.n * b.d, a.d * b.n, a.kind === 'time' && b.kind === 'time' ? 'ratio' : a.kind);
+  }
+  function readTime(text) {
+    const parts = text.replace(',', '.').split(':');
+    if (parts.length < 2 || parts.length > 3 || !parts.every((p, i) => (i === parts.length - 1 ? /^\d+(?:\.\d+)?$/ : /^\d+$/).test(p)))
+      throw new CalcError('Usa hh:mm:ss oppure mm:ss. I millisecondi seguono il punto o la virgola.');
+    const seconds = decimal(parts.at(-1));
+    if (seconds.n >= 60n * seconds.d) throw new CalcError('I secondi dopo i due punti devono essere inferiori a 60.');
+    if (parts.length === 3 && BigInt(parts[1]) >= 60n) throw new CalcError('I minuti nel formato hh:mm:ss devono essere inferiori a 60.');
+    const whole = parts.length === 3 ? BigInt(parts[0]) * 3600n + BigInt(parts[1]) * 60n : BigInt(parts[0]) * 60n;
+    return fraction(whole * seconds.d + seconds.n, seconds.d, 'time');
+  }
+  function tokenize(input) {
+    const source = input.replace(/[×xX]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').trim();
+    if (!source) throw new CalcError('Scrivi un calcolo per iniziare.');
+    if (source.length > 500) throw new CalcError('Il calcolo è troppo lungo (massimo 500 caratteri).');
+    const tokens = [];
+    let i = 0;
+    while (i < source.length) {
+      if (/\s/.test(source[i])) { i++; continue; }
+      if ('+-*/()%'.includes(source[i])) { tokens.push({ type: source[i++] }); continue; }
+      if (/[\d.,]/.test(source[i])) {
+        const start = i;
+        while (i < source.length && /[\d:.,]/.test(source[i])) i++;
+        const text = source.slice(start, i);
+        if (text.replace(/\D/g, '').length > 30) throw new CalcError('Numero troppo lungo: usa al massimo 30 cifre.');
+        if (!text.includes(':') && !/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(text))
+          throw new CalcError('Controlla il numero: usa un solo separatore decimale.');
+        tokens.push({ type: 'value', value: text.includes(':') ? readTime(text) : decimal(text) });
+        continue;
+      }
+      throw new CalcError(`Carattere non riconosciuto: “${source[i]}”.`);
+    }
+    tokens.push({ type: 'end' });
+    return tokens;
+  }
+  function evaluate(input) {
+    const tokens = tokenize(input);
+    let index = 0;
+    const current = () => tokens[index];
+    function primary() {
+      let result;
+      if (current().type === '+' || current().type === '-') {
+        const sign = current().type === '-' ? -1n : 1n; index++;
+        result = primary(); return { ...result, n: result.n * sign };
+      }
+      if (current().type === '(') {
+        index++; result = expression();
+        if (current().type !== ')') throw new CalcError('Manca una parentesi di chiusura.');
+        index++;
+      } else if (current().type === 'value') { result = current().value; index++; }
+      else throw new CalcError('Completa il calcolo con un numero o un tempo.');
+      if (current().type === '%') {
+        if (result.kind === 'time') throw new CalcError('La percentuale va applicata a un numero. Esempio: 01:00:00 × 10%.');
+        result = fraction(result.n, result.d * 100n, result.kind, true); index++;
+      }
+      return result;
+    }
+    function term() {
+      let result = primary();
+      while (current().type === '*' || current().type === '/') {
+        const op = current().type; index++;
+        const right = primary(); result = op === '*' ? multiply(result, right) : divide(result, right);
+      }
+      return result;
+    }
+    function expression() {
+      let result = term();
+      while (current().type === '+' || current().type === '-') {
+        const op = current().type; index++;
+        let right = term();
+        if (right.percent) right = multiply(result, right);
+        result = add(result, right, op === '+' ? 1n : -1n);
+      }
+      return result;
+    }
+    const result = expression();
+    if (current().type !== 'end') throw new CalcError('Controlla gli operatori e le parentesi del calcolo.');
+    if (abs(result.n) > 999999999999999n * result.d) throw new CalcError('Il risultato è troppo grande.');
+    return result;
+  }
+  function rounded(value, precision) {
+    const factor = 10n ** BigInt(precision);
+    return (abs(value.n) * factor * 2n + value.d) / (value.d * 2n);
+  }
+  function formatNumber(value, precision = 12, comma = true) {
+    const n = rounded(value, precision);
+    let digits = n.toString().padStart(precision + 1, '0');
+    let output = precision ? `${digits.slice(0, -precision)}.${digits.slice(-precision)}`.replace(/\.?0+$/, '') : digits;
+    if (value.n < 0n && n) output = '-' + output;
+    return comma ? output.replace('.', ',') : output;
+  }
+  function formatTime(value, milliseconds = true) {
+    const precision = milliseconds ? 3 : 0;
+    const units = rounded(value, precision);
+    const totalSeconds = milliseconds ? units / 1000n : units;
+    const h = (totalSeconds / 3600n).toString().padStart(2, '0');
+    const m = (totalSeconds / 60n % 60n).toString().padStart(2, '0');
+    const s = (totalSeconds % 60n).toString().padStart(2, '0');
+    const ms = milliseconds ? '.' + (units % 1000n).toString().padStart(3, '0') : '';
+    return `${value.n < 0n && units ? '-' : ''}${h}:${m}:${s}${ms}`;
+  }
+  function presentation(value, mode = 'time', milliseconds = true) {
+    const isTime = value.kind === 'time' || (mode === 'time' && value.kind !== 'ratio');
+    return {
+      isTime,
+      main: isTime ? formatTime(value, milliseconds) : formatNumber(value),
+      secondary: isTime ? `${formatNumber(value, 6)} s` : value.kind === 'ratio' ? 'rapporto tra i tempi' : 'risultato numerico',
+      canonical: isTime ? formatTime(value, true) : formatNumber(value, 12, false),
+      seconds: formatNumber(value, 6),
+      minutes: formatNumber(fraction(value.n, value.d * 60n), 6),
+      hours: formatNumber(fraction(value.n, value.d * 3600n), 6)
+    };
+  }
+  const api = { CalcError, evaluate, presentation, formatTime, formatNumber };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.TimeCalc = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const input = $('expression');
+  const storageKey = 'rossocorsa-time-calculator-v1';
+  let mode = 'time', history = [], milliseconds = true, guideExpanded = true, solved = false, latest = null, toastTimer;
+  function persist() {
+    try { localStorage.setItem(storageKey, JSON.stringify({ mode, milliseconds, guideExpanded, history })); }
+    catch { $('history-note').textContent = 'Salvataggio non disponibile: storico valido per questa sessione.'; }
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (saved) {
+      mode = saved.mode === 'number' ? 'number' : 'time';
+      milliseconds = saved.milliseconds !== false;
+      guideExpanded = saved.guideExpanded !== false;
+      history = Array.isArray(saved.history) ? saved.history.filter(x => x && typeof x.expression === 'string' && x.expression.length <= 500 && typeof x.result === 'string' && x.result.length < 100 && ['time', 'number'].includes(x.mode)).slice(0, 30) : [];
+    }
+  } catch { $('history-note').textContent = 'Storico disponibile solo in questa sessione.'; }
+  $('milliseconds').checked = milliseconds;
+  function renderGuide() {
+    $('guide-content').hidden = !guideExpanded;
+    $('toggle-guide').setAttribute('aria-expanded', String(guideExpanded));
+    $('toggle-guide').setAttribute('aria-label', `${guideExpanded ? 'Riduci' : 'Espandi'} la guida alla calcolatrice`);
+    $('toggle-guide').title = guideExpanded ? 'Riduci la guida' : 'Espandi la guida';
+  }
+  function setMode(next, save = true) {
+    mode = next;
+    ['time', 'number'].forEach(m => {
+      const button = $(`mode-${m}`); button.classList.toggle('active', m === mode); button.setAttribute('aria-pressed', String(m === mode));
+    });
+    input.placeholder = mode === 'time' ? '01:30:00 + 00:45:30' : '(120 + 80) × 1,22';
+    $('format-label').textContent = mode === 'time' ? milliseconds ? 'hh:mm:ss.ms' : 'hh:mm:ss' : '123 + 456';
+    render(); if (save) persist();
+  }
+  function showValue(p, status) {
+    $('result').textContent = p.main; $('secondary').textContent = p.secondary;
+    $('result-status').textContent = status;
+    $('conversions').hidden = !p.isTime;
+    $('in-seconds').textContent = p.seconds; $('in-minutes').textContent = p.minutes; $('in-hours').textContent = p.hours;
+  }
+  function render(strict = false) {
+    $('display').classList.remove('invalid'); $('error').hidden = true; $('input-hint').hidden = false;
+    input.removeAttribute('aria-invalid');
+    if (!input.value.trim()) {
+      latest = null; showValue(TimeCalc.presentation(TimeCalc.evaluate('0'), mode, milliseconds), 'PRONTO');
+      $('copy-result').disabled = true; return false;
+    }
+    try {
+      latest = TimeCalc.presentation(TimeCalc.evaluate(input.value), mode, milliseconds);
+      showValue(latest, solved ? 'RISULTATO' : 'ANTEPRIMA'); $('copy-result').disabled = false;
+      return true;
+    } catch (error) {
+      latest = null; $('copy-result').disabled = true; $('result').textContent = '—'; $('secondary').textContent = '';
+      $('result-status').textContent = 'DA COMPLETARE'; $('conversions').hidden = true;
+      if (strict) {
+        $('error').textContent = error instanceof TimeCalc.CalcError ? error.message : 'Non è possibile completare questo calcolo.';
+        $('error').hidden = false; $('input-hint').hidden = true; $('display').classList.add('invalid'); input.setAttribute('aria-invalid', 'true');
+      }
+      return false;
+    }
+  }
+  function focusInput(position = input.value.length) { input.focus({ preventScroll: true }); input.setSelectionRange(position, position); }
+  function insert(text) {
+    if (solved && latest) {
+      const isOperator = /^[\s+−\-×*÷/%]+$/.test(text);
+      input.value = isOperator ? (!latest.isTime && mode === 'time' ? `(${input.value})` : latest.canonical) : '';
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+    solved = false;
+    const start = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? start;
+    if (input.value.length - (end - start) + text.length > 500) return;
+    input.setRangeText(text, start, end, 'end');
+    if (text === ':' && mode !== 'time') setMode('time');
+    focusInput(start + text.length); render();
+  }
+  function clear() { input.value = ''; solved = false; render(); focusInput(); }
+  function backspace() {
+    solved = false;
+    const start = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? start;
+    const from = start === end ? Math.max(0, start - 1) : start;
+    input.setRangeText('', from, end, 'end'); focusInput(from); render();
+  }
+  function calculate() {
+    if (!input.value.trim()) { clear(); return; }
+    solved = true;
+    if (!render(true)) { solved = false; focusInput(); return; }
+    const entry = { expression: input.value.trim(), result: latest.main, mode };
+    if (!history.length || history[0].expression !== entry.expression || history[0].result !== entry.result) {
+      history.unshift(entry); history = history.slice(0, 30); persist(); renderHistory();
+    }
+    focusInput();
+  }
+  function renderHistory() {
+    const list = $('history-list'); list.replaceChildren(); $('clear-history').disabled = !history.length;
+    if (!history.length) {
+      const empty = document.createElement('p'); empty.className = 'empty-history';
+      const title = document.createElement('strong'); title.textContent = 'I tuoi calcoli, a portata di mano.';
+      empty.append(title, 'Premi = per salvare un risultato qui.'); list.append(empty); return;
+    }
+    history.forEach(entry => {
+      const button = document.createElement('button'); button.className = 'history-item'; button.type = 'button';
+      button.title = 'Riprendi questo calcolo'; button.setAttribute('aria-label', `Riprendi ${entry.expression}, risultato ${entry.result}`);
+      const expression = document.createElement('span'); expression.className = 'history-expression'; expression.textContent = entry.expression;
+      const result = document.createElement('span'); result.className = 'history-result'; result.textContent = '= ' + entry.result;
+      button.append(expression, result); button.addEventListener('click', () => { solved = false; input.value = entry.expression; setMode(entry.mode); focusInput(); });
+      list.append(button);
+    });
+  }
+  function toast(text) { clearTimeout(toastTimer); $('toast').textContent = text; $('toast').hidden = false; toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2400); }
+  document.querySelectorAll('[data-insert]').forEach(button => button.addEventListener('click', () => insert(button.dataset.insert)));
+  document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => ({ clear, backspace, calculate })[button.dataset.action]()));
+  input.addEventListener('input', () => { solved = false; if (input.value.includes(':') && mode !== 'time') setMode('time'); else render(); });
+  input.addEventListener('pointerdown', () => { solved = false; });
+  input.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'Enter' || event.key === '=') { event.preventDefault(); calculate(); }
+    else if (event.key === 'Escape') { event.preventDefault(); clear(); }
+    else if (solved && /^[\d.,:()+\-*/%xX]$/.test(event.key)) { event.preventDefault(); insert(event.key); }
+    else if (event.key === 'Backspace' || event.key === 'Delete' || event.key.startsWith('Arrow') || event.key === 'Home' || event.key === 'End') solved = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.target === input || event.ctrlKey || event.metaKey || event.altKey || event.target.matches('input,textarea,select')) return;
+    if (/^[\d.,:()+\-*/%xX]$/.test(event.key)) { event.preventDefault(); insert(event.key); }
+    else if (event.key === '=') { event.preventDefault(); calculate(); }
+    else if (event.key === 'Escape') { event.preventDefault(); clear(); }
+    else if (event.key === 'Backspace' && event.target === document.body) { event.preventDefault(); backspace(); }
+  });
+  $('mode-time').addEventListener('click', () => { solved = false; setMode('time'); });
+  $('mode-number').addEventListener('click', () => { solved = false; setMode('number'); });
+  $('milliseconds').addEventListener('change', () => { milliseconds = $('milliseconds').checked; setMode(mode); });
+  $('toggle-guide').addEventListener('click', () => { guideExpanded = !guideExpanded; renderGuide(); persist(); });
+  $('clear-history').addEventListener('click', () => { history = []; persist(); renderHistory(); toast('Storico svuotato'); });
+  $('copy-result').addEventListener('click', async () => {
+    if (!latest) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(latest.main);
+      else {
+        const copy = document.createElement('textarea'); copy.value = latest.main; copy.style.position = 'fixed'; copy.style.opacity = '0'; document.body.append(copy); copy.select();
+        const copied = document.execCommand('copy'); copy.remove(); if (!copied) throw new Error('Copy unavailable');
+      }
+      toast('Risultato copiato');
+    } catch { toast('Copia non disponibile: seleziona il risultato per copiarlo.'); }
+  });
+  document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+    solved = false; input.value = button.dataset.example; setMode(button.dataset.mode); focusInput();
+    if (window.innerWidth < 741) $('calculator-title').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }));
+  setMode(mode, false); renderHistory(); renderGuide();
+})();
+</script>
+</body>
+</html>
